@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idea Generator Machine</title>
+
+<style>
+:root{
+  --bg:#020617;
+  --glass:rgba(15,23,42,0.6);
+  --accent:#a78bfa;
+  --accent2:#38bdf8;
+  --text:#e2e8f0;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:radial-gradient(circle at top,#020617,#000);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* Glow background */
+body::before{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle,#a78bfa,transparent 70%);
+  top:-200px;
+  left:-200px;
+  filter:blur(120px);
+  opacity:0.2;
+}
+
+header{
+  text-align:center;
+  padding:30px 20px 10px;
+}
+
+header h1{
+  font-size:2.5rem;
+  margin:0;
+}
+
+.subtitle{
+  color:#94a3b8;
+  margin-top:5px;
+}
+
+.container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:30px;
+}
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-bottom:30px;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 10px 25px rgba(167,139,250,0.3);
+}
+
+.card{
+  width:90%;
+  max-width:600px;
+  min-height:150px;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  padding:30px;
+  text-align:center;
+  font-size:1.3rem;
+  line-height:1.6;
+  box-shadow:0 30px 60px rgba(0,0,0,0.6);
+  transform:scale(0.9);
+  opacity:0;
+  transition:all 0.4s ease;
+}
+
+.card.show{
+  transform:scale(1);
+  opacity:1;
+}
+
+.category{
+  margin-top:15px;
+  font-size:0.9rem;
+  color:#94a3b8;
+}
+
+.footer{
+  text-align:center;
+  margin-top:40px;
+  color:#64748b;
+  font-size:0.85rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💡 Idea Generator Machine</h1>
+  <div class="subtitle">Generate creative, startup & futuristic ideas instantly</div>
+</header>
+
+<div class="container">
+
+  <div class="controls">
+    <button onclick="generateIdea('startup')">🚀 Startup Idea</button>
+    <button onclick="generateIdea('tech')">🧠 Tech Idea</button>
+    <button onclick="generateIdea('creative')">🎨 Creative Idea</button>
+    <button onclick="generateIdea('crazy')">🌀 Crazy Idea</button>
+    <button onclick="generateIdea('random')">🎲 Surprise Me</button>
+  </div>
+
+  <div id="ideaCard" class="card">
+    Click a button to generate a world-class idea 💡
+    <div class="category">Category: Waiting...</div>
+  </div>
+
+</div>
+
+<div class="footer">
+Idea Machine v1.0 • Creative Engine • Infinite Inspiration Mode
+</div>
+
+<script>
+const ideas = {
+  startup: [
+    "AI-powered study planner that adapts to your brain focus patterns.",
+    "A smart habit tracker that evolves like a game character.",
+    "A platform where students trade skills instead of money.",
+    "Virtual mentor app that simulates future career guidance."
+  ],
+  tech: [
+    "Brain Task Manager that shows mental load like CPU usage.",
+    "Digital clone simulator that predicts user decisions.",
+    "Emotion detection dashboard using typing patterns.",
+    "AI focus analyzer based on screen interaction."
+  ],
+  creative: [
+    "Ocean of Thoughts visualizer with emotional waves.",
+    "Personal universe simulator with orbiting goals.",
+    "Interactive memory timeline with emotional colors.",
+    "Future self letter generator with cinematic UI."
+  ],
+  crazy: [
+    "A website that ages visually as time passes.",
+    "Reality glitch simulator that distorts UI randomly.",
+    "Digital aura scanner that shows mood energy rings.",
+    "A life RPG dashboard that levels up daily habits."
+  ]
+};
+
+function generateIdea(type){
+  let pool;
+
+  if(type === "random"){
+    const keys = Object.keys(ideas);
+    const randomKey = keys[Math.floor(Math.random()*keys.length)];
+    pool = ideas[randomKey];
+    type = randomKey;
+  } else {
+    pool = ideas[type];
+  }
+
+  const idea = pool[Math.floor(Math.random()*pool.length)];
+
+  const card = document.getElementById("ideaCard");
+  card.classList.remove("show");
+
+  setTimeout(()=>{
+    card.innerHTML = `
+      ${idea}
+      <div class="category">Category: ${type.toUpperCase()} 💡</div>
+    `;
+    card.classList.add("show");
+  },200);
+}
+</script>
+
+</body>
+</html>
